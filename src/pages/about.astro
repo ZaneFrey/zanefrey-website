@@ -1,12 +1,137 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+// Replace the service homepages and example address with profile URLs and email.
+// Brand paths from Simple Icons (Scholar, ORCID) and Bootstrap Icons (LinkedIn, GitHub).
+const profileLinks = [
+  {
+    label: "Google Scholar",
+    href: "https://scholar.google.com/",
+    viewBox: "0 0 24 24",
+    path: "M5.242 13.769 0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z",
+  },
+  {
+    label: "ORCID",
+    href: "https://orcid.org/",
+    viewBox: "0 0 24 24",
+    path: "M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0ZM6.637 4.648c.553 0 .994.45.994.995a.996.996 0 0 1-.994.994.996.996 0 0 1-.994-.994c0-.553.441-.995.994-.995Zm-.759 3.363h1.52v10.57h-1.52Zm3.75 0h4.107c3.919 0 5.644 2.803 5.644 5.288 0 2.681-2.1 5.287-5.625 5.287H9.628Zm1.519 1.369v7.846h2.419c3.45 0 4.238-2.616 4.238-3.927 0-2.128-1.36-3.919-4.313-3.919Z",
+  },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/",
+    viewBox: "0 0 16 16",
+    path: "M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.555 1.358-1.25-.015-.71-.52-1.25-1.342-1.25S2.4 3.223 2.4 3.932c0 .695.521 1.25 1.327 1.25zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.432.568-.88 1.232-.88.869 0 1.216.663 1.216 1.636v3.865h2.4V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z",
+  },
+  {
+    label: "GitHub",
+    href: "https://github.com/",
+    viewBox: "0 0 16 16",
+    path: "M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8",
+  },
+  {
+    label: "Email",
+    href: "mailto:zane@example.com",
+    viewBox: "0 0 24 24",
+    path: "M2 5h20v14H2zm2 2v.5l8 5.5 8-5.5V7zm16 3-8 5.5L4 10v7h16z",
+  },
+];
 ---
 
 <BaseLayout title="About">
-  <h1>Hi, I'm Zane</h1>
-  <h2>... and my new Astro site!</h2>
+  <div class="about">
+    <div class="about-bio">
+      <div class="portrait-placeholder">Headshot placeholder</div>
+      <div class="about-copy">
+        <p>
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae justo eget magna
+          fermentum iaculis. Suspendisse faucibus interdum posuere lorem ipsum dolor sit amet.
+        </p>
+        <p>
+          Aenean euismod elementum nisi quis eleifend quam. Nulla facilisi morbi tempus iaculis urna
+          id volutpat lacus. Nunc vel risus commodo viverra maecenas accumsan lacus vel facilisis.
+        </p>
+        <p>
+          Donec ultrices tincidunt arcu non sodales neque sodales ut. Sed viverra ipsum nunc aliquet
+          bibendum enim facilisis gravida neque.
+        </p>
+      </div>
+    </div>
 
-  <p>I am working through Astro's introductory tutorial. This is the second page on my website, and it's the first one I built myself!</p>
-
-  <p>This site will update as I complete more of the tutorial, so keep checking back and see how my journey is going!</p>
+    <ul class="profile-links" aria-label="Profiles and email">
+      {profileLinks.map(({ label, href, viewBox, path }) => (
+        <li>
+          <a href={href} aria-label={label} title={label}>
+            <svg viewBox={viewBox} fill="currentColor" aria-hidden="true" focusable="false">
+              <path d={path} fill-rule="evenodd" />
+            </svg>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
 </BaseLayout>
+
+<style>
+  .about {
+    color: #000;
+  }
+
+  .about-bio {
+    display: grid;
+    grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+    gap: clamp(1.5rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  .portrait-placeholder {
+    display: grid;
+    place-items: center;
+    width: min(100%, 17rem);
+    aspect-ratio: 4 / 5;
+    padding: 1rem;
+    border: 1px solid var(--color-border);
+    background: #e8e8e3;
+    text-align: center;
+    font-size: 0.875rem;
+  }
+
+  .about-copy p {
+    margin-block: 0 1em;
+  }
+
+  .about-copy p:last-child {
+    margin-block-end: 0;
+  }
+
+  .profile-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .profile-links a {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    color: #000;
+  }
+
+  .profile-links a:hover {
+    background: #e8e8e3;
+  }
+
+  .profile-links svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  @media (max-width: 42rem) {
+    .about-bio {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
