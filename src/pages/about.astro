@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { Image } from "astro:assets";
+import headshot from "../assets/headshot.JPEG";
 
 // Replace the service homepages and example address with profile URLs and email.
 // Brand paths from Simple Icons (Scholar, ORCID) and Bootstrap Icons (LinkedIn, GitHub).
@@ -40,7 +42,7 @@ const profileLinks = [
 <BaseLayout title="About">
   <div class="about">
     <div class="about-bio">
-      <div class="portrait-placeholder">Headshot placeholder</div>
+      <Image src={headshot} alt="Portrait of Zane Frey" class="headshot" />
       <div class="about-copy">
         <p>
           Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae justo eget magna
@@ -83,16 +85,10 @@ const profileLinks = [
     align-items: start;
   }
 
-  .portrait-placeholder {
-    display: grid;
-    place-items: center;
+  .headshot {
+    display: block;
     width: min(100%, 17rem);
-    aspect-ratio: 4 / 5;
-    padding: 1rem;
-    border: 1px solid var(--color-border);
-    background: #e8e8e3;
-    text-align: center;
-    font-size: 0.875rem;
+    height: auto;
   }
 
   .about-copy p {
