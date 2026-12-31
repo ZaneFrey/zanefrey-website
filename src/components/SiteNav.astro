@@ -1,8 +1,10 @@
 ---
+import { Image } from "astro:assets";
+import homeLogo from "../assets/zf-logo.png";
 import { sitePath } from "../lib/site-path";
 
+const homeHref = sitePath("/");
 const pages = [
-  { label: "Home", href: sitePath("/") },
   { label: "About", href: sitePath("/about/") },
   { label: "Research", href: sitePath("/research/") },
   { label: "Publications", href: sitePath("/publications/") },
@@ -14,6 +16,11 @@ const pathname = Astro.url.pathname.replace(/\/?$/, "/");
 
 <nav aria-label="Main">
   <ul>
+    <li>
+      <a class="home-link" href={homeHref} aria-current={pathname === homeHref ? "page" : undefined}>
+        <Image src={homeLogo} alt="Home" width={108} height={108} />
+      </a>
+    </li>
     {pages.map(({ label, href }) => {
       const isCurrent = pathname === href;
       const isSection = label === "Research" && pathname.startsWith(href);
@@ -59,5 +66,22 @@ const pathname = Astro.url.pathname.replace(/\/?$/, "/");
 
   a[aria-current] {
     font-weight: bold;
+  }
+
+  .home-link {
+    justify-content: center;
+    min-width: 2.75rem;
+  }
+
+  .home-link img {
+    display: block;
+    width: 2.25rem;
+    height: auto;
+    filter: brightness(0);
+  }
+
+  .home-link:hover,
+  .home-link[aria-current="page"] {
+    box-shadow: inset 0 -2px var(--color-accent);
   }
 </style>
