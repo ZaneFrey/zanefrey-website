@@ -1,76 +1,17 @@
 ---
-const name = "Zane Frey";
-const affiliation = "University of Utah";
+import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <title>{name}</title>
-  </head>
+<BaseLayout description="Zane Frey's research on atmospheric turbulence, wind farms, and clouds at the University of Utah.">
+  <h1>Zane Frey</h1>
+  <h2>Atmospheric Turbulence &amp; Wind Energy</h2>
 
-  <body>
-    <nav>
-      <a href="/">Home</a>
-	  <a href="/about">About</a>
-      <a href="/research">Research</a>
-      <a href="/publications">Publications</a>
-      <a href="/cv">CV</a>
-	  <a
-	  	href="https://zanefrey.com/"
-		target="_blank"
-		rel="noopener noreferrer">
-		Photography
-		</a>
-    </nav>
+  <p>University of Utah</p>
 
-    <main>
-      <h1>{name}</h1>
-      <h2>Atmospheric Turbulence & Wind Energy</h2>
-
-      <p>{affiliation}</p>
-
-      <p>
-        My research investigates the interactions between
-        atmospheric turbulence, wind farms, and clouds
-        through large-eddy simulations and computational
-        fluid dynamics.
-      </p>
-    </main>
-  </body>
-</html>
-
-<style>
-  body {
-    background: #f7f7f2;
-    color: #203030;
-    font-family: Georgia, serif;
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 40px;
-  }
-
-  nav {
-    display: flex;
-    gap: 24px;
-  }
-
-  nav a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  main {
-    margin-top: 100px;
-  }
-
-  h1 {
-    font-size: 64px;
-    margin-bottom: 10px;
-  }
-
-  p {
-    max-width: 650px;
-    line-height: 1.7;
-  }
-</style>
+  <p>
+    My research investigates the interactions between
+    atmospheric turbulence, wind farms, and clouds
+    through large-eddy simulations and computational
+    fluid dynamics.
+  </p>
+</BaseLayout>

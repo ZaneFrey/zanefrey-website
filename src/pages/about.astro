@@ -1,63 +1,12 @@
 ---
-const name = "Zane Frey";
-const affiliation = "University of Utah";
+import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <title>{name}</title>
-  </head>
+<BaseLayout title="About">
+  <h1>Hi, I'm Zane</h1>
+  <h2>... and my new Astro site!</h2>
 
-  <body>
-    <nav>
-      <a href="/">Home</a>
-      <a href="/about">About</a>
-      <a href="/research">Research</a>
-      <a href="/publications">Publications</a>
-      <a href="/cv">CV</a>
-    </nav>
+  <p>I am working through Astro's introductory tutorial. This is the second page on my website, and it's the first one I built myself!</p>
 
-    <h1>Hi, I'm Zane</h1>
-    <h2>... and my new Astro site!</h2>
-
-    <p>I am working through Astro's introductory tutorial. This is the second page on my website, and it's the first one I built myself!</p>
-
-    <p>This site will update as I complete more of the tutorial, so keep checking back and see how my journey is going!</p>
-  </body>
-</html>
-
-<style>
-  body {
-    background: #f7f7f2;
-    color: #203030;
-    font-family: Georgia, serif;
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 40px;
-  }
-
-  nav {
-    display: flex;
-    gap: 24px;
-  }
-
-  nav a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  main {
-    margin-top: 100px;
-  }
-
-  h1 {
-    font-size: 64px;
-    margin-bottom: 10px;
-  }
-
-  p {
-    max-width: 650px;
-    line-height: 1.7;
-  }
-</style>
+  <p>This site will update as I complete more of the tutorial, so keep checking back and see how my journey is going!</p>
+</BaseLayout>
