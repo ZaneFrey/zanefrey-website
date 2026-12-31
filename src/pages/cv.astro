@@ -1,7 +1,13 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { sitePath } from "../lib/site-path";
 ---
 
 <BaseLayout title="CV">
   <h1>Curriculum Vitae</h1>
+
+  <section aria-labelledby="presentations">
+    <h2 id="presentations">Presentations</h2>
+    <p>CV entries are pending. <a href={sitePath("/publications/#presentations")}>See the presentations section</a>.</p>
+  </section>
 </BaseLayout>
