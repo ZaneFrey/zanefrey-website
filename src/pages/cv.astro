@@ -1,13 +1,256 @@
 ---
+import CvEntry from "../components/CvEntry.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { sitePath } from "../lib/site-path";
 ---
 
-<BaseLayout title="CV">
-  <h1>Curriculum Vitae</h1>
+<BaseLayout title="Curriculum Vitae" description="Zane Frey’s curriculum vitae.">
+  <div class="cv-page">
+    <header class="page-heading">
+      <h1>Curriculum Vitae</h1>
+      <a class="download" href={sitePath("/cv.pdf")} download="CV_2026.pdf">Download PDF</a>
+    </header>
 
-  <section aria-labelledby="presentations">
-    <h2 id="presentations">Presentations</h2>
-    <p>CV entries are pending. <a href={sitePath("/publications/#presentations")}>See the presentations section</a>.</p>
-  </section>
+    <article class="cv" aria-labelledby="cv-name">
+      <header class="cv-header">
+        <h2 id="cv-name">Zane Frey</h2>
+      </header>
+
+      <section class="cv-section" aria-labelledby="education">
+        <h3 id="education">Education</h3>
+        <CvEntry date="Expected May 2028">
+          <Fragment slot="title">Ph.D., Mechanical Engineering, <em>University of Utah</em></Fragment>
+        </CvEntry>
+        <CvEntry date="May 2025">
+          <Fragment slot="title">M.S., Mechanical Engineering, <em>University of Utah</em></Fragment>
+        </CvEntry>
+        <CvEntry date="May 2025">
+          <Fragment slot="title">B.S., Mechanical Engineering, <em>University of Utah</em></Fragment>
+          <div class="education-detail">
+            <span>Emphasis in Fluid Systems Engineering and Sustainable Energy</span>
+            <span class="gpa">GPA: 4.0</span>
+          </div>
+        </CvEntry>
+      </section>
+
+      <section class="cv-section" aria-labelledby="research-experience">
+        <h3 id="research-experience">Research Experience</h3>
+        <CvEntry date="May 2025 – Present">
+          <Fragment slot="title">Graduate Researcher</Fragment>
+          <p class="indented"><em>Wind Energy &amp; Turbulence Laboratory, University of Utah</em>. Advisor: Prof. Marc Calaf</p>
+          <ul class="bullets">
+            <li><strong>Wind farm wake recovery and farm-to-farm interactions</strong>: brief explanation here</li>
+            <li><strong>Impacts of wind farms on shallow cumulus convection</strong>: text here</li>
+            <li><strong>Numerical resolution effects in vegetated canopy statistics</strong>: text here</li>
+            <li><strong>Turbulence anisotropy in warm frontal passages in complex terrain</strong>: text here</li>
+          </ul>
+        </CvEntry>
+        <CvEntry date="Aug 2023 – May 2025">
+          <Fragment slot="title">Undergraduate Research Assistant</Fragment>
+          <p class="indented"><em>Wind Energy &amp; Turbulence Laboratory, University of Utah</em>. Advisor: Prof. Marc Calaf</p>
+          <ul class="bullets">
+            <li><strong>Effects of mass conservation on engineering wake models</strong>: text here</li>
+            <li><strong>Developing integrated agrivoltaic systems through convergent research</strong>: text here</li>
+          </ul>
+        </CvEntry>
+      </section>
+
+      <section class="cv-section" aria-labelledby="teaching-experience">
+        <h3 id="teaching-experience">Teaching Experience</h3>
+        <CvEntry date="Aug 2024 – Dec 2025">
+          <Fragment slot="title">Department of Mechanical Engineering, University of Utah</Fragment>
+          <ul class="bullets">
+            <li>Intermediate Fluid Dynamics (Graduate): Teaching Assistant and Lab Instructor</li>
+            <li>Wind Energy (Graduate): Guest Lecturer and Teaching Assistant</li>
+            <li>Fluid Mechanics (Undergraduate): Teaching Assistant</li>
+          </ul>
+        </CvEntry>
+      </section>
+
+      <section class="cv-section" aria-labelledby="presentations">
+        <h3 id="presentations">Selected Presentations and Abstracts</h3>
+        <CvEntry date="2027">
+          <Fragment slot="title"><em>Impacts of Wind Farms on Shallow Cumulus Convection: a Large-Eddy Simulation Study</em> (Talk)</Fragment>
+          <p class="indented"><strong>Z. Frey</strong>, S. Krueger, R.B. Cal, and M. Calaf; American Meteorological Society’s 26th Symposium on Boundary Layers and Turbulence at the 107th AMS Annual Meeting, January 10 – 14, 2027, Denver, CO</p>
+        </CvEntry>
+        <CvEntry date="2026">
+          <Fragment slot="title"><em>Impacts of wind farms on shallow cumulus convection via large eddy simulation</em> (Nominated Talk)</Fragment>
+          <p class="indented"><strong>Z. Frey</strong>, S. Krueger, R.B. Cal, and M. Calaf; NAWEA/WindTech 2026, September 21 – 23, 2026, Portland, OR</p>
+        </CvEntry>
+        <CvEntry date="2025">
+          <Fragment slot="title"><em>Mass conservation effects on engineering wake models for wind farm solvers</em> (Talk)</Fragment>
+          <p class="indented"><strong>Z. Frey</strong>, N. Hamilton, and M. Calaf; NAWEA/WincTech 2025, October 14 – 17, 2025, Dallas, TX</p>
+        </CvEntry>
+        <CvEntry date="2024">
+          <Fragment slot="title"><em>Implementing conservation of mass to wind flow field solvers to bridge the analytical wake model physics gap</em> (Poster)</Fragment>
+          <p class="indented"><strong>Z. Frey</strong>, N. Hamilton, and M. Calaf; 77th Annual Meeting of the APS Division of Fluid Dynamics, Nov. 24 – 26, 2024, Salt Lake City, UT</p>
+        </CvEntry>
+        <CvEntry date="2024">
+          <Fragment slot="title"><em>Student Heat Sink Design Challenge Final Presentations</em> (Awarded Talk)</Fragment>
+          <p class="indented"><strong>Z. Frey</strong>, E. Montenegro, J. Brodbeck, O. Proctor; IEEE/Itherm 2024, May 28 – 31, 2024</p>
+        </CvEntry>
+      </section>
+
+      <section class="cv-section" aria-labelledby="publications">
+        <h3 id="publications">Publications</h3>
+        <CvEntry date="2026">
+          <Fragment slot="title">Under Review</Fragment>
+          <p class="detail"><strong>Z. Frey</strong>, N. Hamilton, and M. Calaf (2026). <em>Effects of inaccurate mass conservation on engineering wake models for wind farm solvers</em>. Manuscript under review at the Journal of Renewable and Sustainable Energy.</p>
+        </CvEntry>
+        <CvEntry date="2026">
+          <Fragment slot="title">In Preparation</Fragment>
+          <p class="detail"><strong>Z. Frey</strong>, M. Huckins, M. Calaf (2026). <em>Resolution effects in vegetated canopy statistics</em>.</p>
+        </CvEntry>
+      </section>
+
+      <section class="cv-section" aria-labelledby="honors-and-awards">
+        <h3 id="honors-and-awards">Honors and Awards</h3>
+        <CvEntry date="2024">
+          <Fragment slot="title">
+            <em><a href="https://www.mech.utah.edu/u-me-students-win-heat-sink-design-challenge-for-second-year-in-a-row/">ASME/IEEE EPS/K16 Heat Sink Student Design Competition</a></em>
+          </Fragment>
+        </CvEntry>
+        <CvEntry date="2020 – 2025">
+          <Fragment slot="title">Dean’s List</Fragment>
+        </CvEntry>
+      </section>
+
+      <section class="cv-section" aria-labelledby="grants-and-allocations">
+        <h3 id="grants-and-allocations">Grants and Allocations</h3>
+        <CvEntry date="2025 – 2028">
+          <Fragment slot="title">Computational Allocation — NCAR Derecho Supercomputer</Fragment>
+          <p class="detail">
+            National Center for Atmospheric Research (NCAR)<br />
+            Project: Large-Eddy Simulations of Wind Farm–Atmosphere Interactions
+          </p>
+          <ul class="bullets">
+            <li>Role: Principal Investigator / Co-Investigator (as applicable)</li>
+            <li>Awarded: 92,400 GPU-hours</li>
+            <li>Allocation ID: NCARXXXX</li>
+          </ul>
+        </CvEntry>
+      </section>
+
+      <section class="cv-section" aria-labelledby="industry-experience">
+        <h3 id="industry-experience">Industry Experience</h3>
+        <CvEntry date="May 2022 – Dec 2022">
+          <Fragment slot="title">Mechanical Engineering Intern, <em>SGF Engineering</em></Fragment>
+          <ul class="bullets">
+            <li>Designed and optimized high-efficiency HVAC systems for luxury residences and commercial buildings using Revit and AutoCAD, prioritizing sustainability and client-specific energy goals</li>
+            <li>Performed Manual J, S, and D calculations for custom homes to ensure proper sizing and compliance with energy codes and thermal comfort standards</li>
+            <li>Coordinated closely with engineers, architects, and contractors to align HVAC designs with architectural and structural plans, improving system feasibility</li>
+          </ul>
+        </CvEntry>
+      </section>
+
+      <section class="cv-section" aria-labelledby="service">
+        <h3 id="service">Service</h3>
+      </section>
+
+      <section class="cv-section" aria-labelledby="mentorship">
+        <h3 id="mentorship">Mentorship</h3>
+      </section>
+    </article>
+  </div>
 </BaseLayout>
+
+<style>
+  .cv-page {
+    max-width: 52rem;
+    margin-inline: auto;
+  }
+
+  .page-heading {
+    margin-block-end: clamp(2rem, 5vw, 3.25rem);
+  }
+
+  .download {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    min-height: 2.75rem;
+    margin-inline: auto;
+    padding-inline: 0.9rem;
+    border: 1px solid var(--color-accent);
+    border-radius: 0.25rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .download:hover {
+    background: var(--color-accent);
+    color: var(--color-background);
+  }
+
+  .cv {
+    font-size: 0.975rem;
+    line-height: 1.45;
+  }
+
+  .cv-header {
+    margin-block-end: 1rem;
+    text-align: center;
+  }
+
+  .cv-header h2 {
+    margin: 0;
+    font-size: 1.375rem;
+    text-transform: uppercase;
+  }
+
+  .cv-section + .cv-section {
+    margin-block-start: 1.65rem;
+  }
+
+  .cv-section > h3 {
+    margin: 0 0 0.45rem;
+    padding-block-end: 0.18rem;
+    border-block-end: 1px solid var(--color-text);
+    font-size: 1rem;
+    line-height: 1.25;
+    text-transform: uppercase;
+  }
+
+  .education-detail,
+  .detail,
+  .indented,
+  .bullets {
+    font-size: 0.9rem;
+  }
+
+  .education-detail {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: 1rem;
+  }
+
+  .gpa {
+    white-space: nowrap;
+  }
+
+  .detail,
+  .indented {
+    max-width: none;
+    margin: 0;
+  }
+
+  .indented {
+    margin-inline-start: 1.5rem;
+  }
+
+  .bullets {
+    margin: 0;
+    padding-inline-start: 1.5rem;
+  }
+
+  .indented + .bullets {
+    margin-block-start: 0.35rem;
+  }
+
+  @media (max-width: 38rem) {
+    .indented {
+      margin-inline-start: 0;
+    }
+  }
+</style>

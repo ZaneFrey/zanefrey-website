@@ -1,0 +1,56 @@
+---
+interface Props {
+  date: string;
+}
+
+const { date } = Astro.props;
+---
+
+<div class="cv-entry">
+  <div class="entry-line">
+    <h4><slot name="title" /></h4>
+    <span class="entry-date">{date}</span>
+  </div>
+  <slot />
+</div>
+
+<style>
+  .cv-entry + .cv-entry {
+    margin-block-start: 0.55rem;
+  }
+
+  .entry-line {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1rem;
+    align-items: baseline;
+  }
+
+  h4 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: 400;
+  }
+
+  .entry-date {
+    text-align: end;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 38rem) {
+    .cv-entry + .cv-entry {
+      margin-block-start: 0.85rem;
+    }
+
+    .entry-line {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+
+    .entry-date {
+      color: var(--color-muted);
+      font-size: 0.875rem;
+      text-align: start;
+    }
+  }
+</style>
