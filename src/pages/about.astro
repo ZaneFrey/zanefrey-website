@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { Image } from "astro:assets";
 import headshot from "../assets/headshot.JPEG";
+import { sitePath } from "../lib/site-path";
 
 // Replace the service homepages and example address with profile URLs and email.
 // Brand paths from Simple Icons (Scholar, ORCID) and Bootstrap Icons (LinkedIn, GitHub).
@@ -44,17 +45,22 @@ const profileLinks = [
     <div class="about-bio">
       <Image src={headshot} alt="Portrait of Zane Frey" class="headshot" />
       <div class="about-copy">
+        <h1 class="about-subtitle">Hi, I'm Zane!</h1>
         <p>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer vitae justo eget magna
-          fermentum iaculis. Suspendisse faucibus interdum posuere lorem ipsum dolor sit amet.
+          I'm a PhD Candidate in the Department of Mechanical Engineering at the University of Utah.
+          I work in the Wind Energy & Turbulence Laboratory in the modeling of wind energy systems and atmospheric turbulence.
+          My <a href={sitePath("/research/")}>research</a> examines the coupled feedback between wind farm dynamics and the atmosphere.
+          Using large eddy simulations, my work investigates wind farm wake recovery mechanisms across atmospheric regimes, as well as the relationship between wind farms and clouds.
+          I completed my B.S. and M.S. in Mechanical Engineering at the University of Utah.
         </p>
         <p>
-          Aenean euismod elementum nisi quis eleifend quam. Nulla facilisi morbi tempus iaculis urna
-          id volutpat lacus. Nunc vel risus commodo viverra maecenas accumsan lacus vel facilisis.
+          My love for nature, the weather, and engineering started at a young age.
+          Growing up near Lake Tahoe and now living in Utah, I am lucky enough to continue these things both in work and in my free time.
+          Outside of the lab, you can find me outside running, hiking, skiing, mountain biking, or adventuring with my partner and my dog Violet.
+          Occasionally, I will bring my camera along to capture the scene. Check out my <a href="https://zanefrey.com/">Photography</a> gallery for more.
         </p>
         <p>
-          Donec ultrices tincidunt arcu non sodales neque sodales ut. Sed viverra ipsum nunc aliquet
-          bibendum enim facilisis gravida neque.
+          
         </p>
       </div>
     </div>
@@ -89,6 +95,11 @@ const profileLinks = [
     display: block;
     width: min(100%, 17rem);
     height: auto;
+  }
+
+  .about-subtitle {
+    margin-block: 0 0.75rem;
+    font-size: 1.25rem;
   }
 
   .about-copy p {
