@@ -1,6 +1,5 @@
 ---
 import SiteHeader from "../components/SiteHeader.astro";
-import SiteFooter from "../components/SiteFooter.astro";
 import { sitePath } from "../lib/site-path";
 import "../styles/global.css";
 
@@ -32,6 +31,5 @@ const canonical = Astro.site
     <main id="main-content" class="site-container" tabindex="-1">
       <slot />
     </main>
-    <SiteFooter />
   </body>
 </html>
